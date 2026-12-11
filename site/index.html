@@ -95,6 +95,16 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Sekunden</div>
 </div>
 </div>
+<sc-if value="{{hasAnzahl}}">
+<a href="#view-teilnehmer-seite" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px; border: 1px solid #2A2A2A; background: rgba(21,21,21,0.85); padding: 20px 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: {{accentText}}">Schon angemeldet</span>
+<span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; font-variant-numeric: tabular-nums; color: {{accentText}}">{{anzahl}}</span>
+<span style="font-size: 20px; color: #D6D6D6">von {{plaetze}} Plätzen vergeben · noch {{frei}} frei</span>
+</div>
+<div aria-hidden="true" style="height: 6px; background: #2A2A2A"><div style="height: 100%; width: {{prozent}}; background: {{accent}}"></div></div>
+</a>
+</sc-if>
 </div>
 </div>
 </section>
@@ -249,7 +259,7 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
-<div><div style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600">Plätze</div><div style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 36px">200</div></div>
+<div><div style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600">{{platzLabel}}</div><div style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 36px">{{platzWert}}</div></div>
 <div><div style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600">Startgeld</div><div style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 36px">67 €</div></div>
 <div><div style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600">Anmeldeschluss</div><div style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 36px">01.03.2027</div></div>
 </div>
@@ -680,6 +690,7 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
 <div style="display: flex; flex-direction: column; border-bottom: 1px solid #2A2A2A">
 <div style="border-top: 1px solid #2A2A2A; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Startgeld</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1">67 €</span></div>
 <div style="border-top: 1px solid #2A2A2A; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Plätze</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1">200</span></div>
+<sc-if value="{{hasAnzahl}}"><div style="border-top: 1px solid #2A2A2A; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Schon angemeldet</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1; color: {{accentText}}">{{anzahl}} / {{plaetze}}</span></div></sc-if>
 <div style="border-top: 1px solid #2A2A2A; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Anmeldeschluss</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1">01.03.2027</span></div>
 <div style="border-top: 1px solid #2A2A2A; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #ABABAB">Start</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1">01.05.2027 10 Uhr</span></div>
 </div>
@@ -726,6 +737,7 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 4px; font-size: 17px; color: #D6D6D6"><legend style="padding: 0 0 4px">Fotos und Videos vom Rennen, auf denen ich zu sehen bin, dürfen auf der Webseite veröffentlicht werden. <span style="color: {{accentText}}">*</span></legend><div style="display: flex; gap: 32px"><label style="display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 44px"><input type="radio" name="fotos" value="ja" required style="width: 22px; height: 22px; margin: 0; accent-color: #EA632B"><span>Ja</span></label><label style="display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 44px"><input type="radio" name="fotos" value="nein" required style="width: 22px; height: 22px; margin: 0; accent-color: #EA632B"><span>Nein</span></label></div></fieldset>
 </div>
 <div role="note" style="border: 2px solid {{accent}}; background: #1A100B; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: {{accentText}}">Wichtig: Zahlung per WhatsApp</div><p style="margin: 0; color: #F5F5F5; font-size: 18px">Nach deiner Anmeldung melden wir uns persönlich per WhatsApp bei dir. Dort bekommst du alle weiteren Infos, auch die Zahlungsinformationen und die Zahlungsmethode für das Startgeld von 67 €.</p></div>
+<sc-if value="{{hasAnzahl}}"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; border-left: 4px solid {{accent}}; padding: 6px 0 6px 18px"><span style="font-size: 20px; color: #F5F5F5">Du meldest dich an als</span><span style="font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 64px); line-height: 1; color: {{accentText}}">Nr. {{nr}}</span><span style="font-size: 18px; color: #ABABAB">von {{plaetze}}</span></div></sc-if>
 <button type="submit" style="align-self: flex-start; min-height: 56px; padding: 18px 40px; background: {{accent}}; color: #0A0A0A; border: 0; cursor: pointer; font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Verbindlich anmelden</button>
 <p style="margin: 0; color: #8E8E8E; font-size: 15px">Felder mit <span style="color: {{accentText}}">*</span> sind Pflicht.</p>
 </form>
@@ -1148,6 +1160,7 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
     var tpl = document.getElementById(tplId || 'page-template');
     var root = document.getElementById(rootId || 'page');
     var comp = new Component({});
+    (window.btbSeiten = window.btbSeiten || []).push(comp);
     var ctx = { handlers: [] };
     comp.__render = function () {
       ctx.handlers = [];
@@ -1166,6 +1179,37 @@ a{color:#F5F5F5}a:hover{color:#F07A45}
     if (comp.componentDidMount) comp.componentDidMount();
   };
 })();
+
+// Anmeldezahl live von /api/anzahl
+window.btbAnzahl = null;
+window.btbSeiten = [];
+function btbZahlen() {
+  const plaetze = 200, a = window.btbAnzahl;
+  const da = typeof a === 'number';
+  const anzahl = da ? Math.min(a, plaetze) : 0;
+  return {
+    hasAnzahl: da, anzahl: String(anzahl), plaetze: String(plaetze),
+    frei: String(plaetze - anzahl), nr: String(Math.min(anzahl + 1, plaetze)),
+    prozent: (anzahl / plaetze * 100).toFixed(1) + '%',
+    platzLabel: da ? 'Noch frei' : 'Plätze', platzWert: da ? (plaetze - anzahl) + ' / ' + plaetze : String(plaetze)
+  };
+}
+function btbZahlLaden() {
+  fetch('/api/anzahl', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || typeof d.anzahl !== 'number') return;
+      window.btbAnzahl = d.anzahl;
+      window.btbSeiten.forEach(function (c) { c.forceUpdate(); });
+    })
+    .catch(function () {});
+}
+btbZahlLaden();
+setInterval(btbZahlLaden, 60000);
+document.addEventListener('submit', function (e) {
+  if (e.target.getAttribute('name') !== 'anmeldung' || typeof window.btbAnzahl !== 'number') return;
+  try { sessionStorage.setItem('btbNr', String(Math.min(window.btbAnzahl + 1, 200))); } catch (x) {}
+});
 
 var views = {};
 views["start"] = (function () {
@@ -1189,7 +1233,8 @@ class Component extends DCLogic {
       days: String(Math.floor(s / 86400)),
       hours: pad(Math.floor((s % 86400) / 3600)),
       minutes: pad(Math.floor((s % 3600) / 60)),
-      seconds: pad(s % 60)
+      seconds: pad(s % 60),
+      ...btbZahlen()
     };
   }
 }
@@ -1241,7 +1286,7 @@ class Component extends DCLogic {
     return {
       accent: accent, accentText: accentText,
       total: String(total),
-      takenCount: String(Object.keys(people).length),
+      takenCount: String(Math.max(Object.keys(people).length, window.btbAnzahl || 0)),
       slots: slots, noSlots: slots.length === 0, filters: filters,
       hasSel: !!sp,
       selNr: String(sel), selName: sp ? sp.name : '', selAge: sp ? sp.age : '', selTown: sp ? sp.town : '',
@@ -1376,7 +1421,7 @@ return Component;
 views["anmeldung-seite"] = (function () {
 class Component extends DCLogic {
   renderVals() {
-    return { accent: this.props.accent ?? '#EA632B', accentText: this.props.accentText ?? '#EA632B' };
+    return { accent: this.props.accent ?? '#EA632B', accentText: this.props.accentText ?? '#EA632B', ...btbZahlen() };
   }
 }
 return Component;
